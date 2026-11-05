@@ -144,15 +144,16 @@ def subarray_target_sum_size_k(nums, target, k):
 # and we use fixed size [len(anagram)] sliding window 
 
 def has_substring_anagram(s, anagram):
+  k = len(anagram)
   anagram_set = set(anagram)
-  window_set = set(s[0:len(anagram)])
+  window_set = set(s[0:k])
 
   if anagram_set == window_set:
     return True
 
-  for i in range(0, len(s) - len(anagram)):
+  for i in range(0, len(s) - k):
     window_set.remove(s[i])
-    window_set.add(s[i + len(anagram)])
+    window_set.add(s[i + k])
 
     if anagram_set == window_set:
       return True
@@ -177,15 +178,16 @@ from collections import Counter
 
 def count_substring_anagrams(s, anagram):
   anagram_counter = Counter(anagram)
-  window_counter = Counter(s[0:len(anagram)])
+  k = len(anagram)
+  window_counter = Counter(s[0:k])
 
   count = 0
   if anagram_counter == window_counter:
     count = 1
 
-  for i in range(0, len(s) - len(anagram)):
+  for i in range(0, len(s) - k):
     window_counter[s[i]] -= 1 #Change-1 substract or add direct on map
-    window_counter[s[i + len(anagram)]] += 1
+    window_counter[s[i + k]] += 1
 
     if anagram_counter == window_counter:
       count += 1
@@ -322,6 +324,7 @@ def longest_unique_substring(s):
 # Remove the char:freq from map(counter) if frequency is 0
 # keep track of longest substring if length of map(counter) is 2 
 # return longest
+
 from collections import Counter
 
 def longest_two_char_substring(s):
@@ -515,3 +518,4 @@ def count_substring_exactly_k_distinct(s, k):
 # Time O(n) for loop to iterate over entire string
 # Space O(k) hashmap will have atmost k character
 # Time O(n), Space O(k)
+

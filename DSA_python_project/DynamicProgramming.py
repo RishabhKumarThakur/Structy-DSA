@@ -335,7 +335,7 @@ def _count_paths(grid, row, col):
     return 0 # row and col out-of-bounce and wall, return 0
 
   if row == len(grid) - 1 and col == len(grid[0]) - 1:
-    return 1 # if at last row, last col i.e bottom right , return 1
+    return 1 # if at last row, last col i.e bottom right , return 1 
 
   down_count = _count_paths(grid, row + 1, col)
   right_count = _count_paths(grid, row, col + 1)
@@ -385,7 +385,7 @@ def _max_path_sum(grid, row, col, memo):
 
   if row == len(grid) - 1 and col == len(grid[0]) - 1:
     return grid[row][col] # CHANGE
-    # if at last row, last col i.e bottom right , return grid[row][col]
+    # if at last row, last col i.e bottom right, return grid[row][col]
 
   down_count = _max_path_sum(grid, row + 1, col, memo)
   right_count = _max_path_sum(grid, row, col + 1, memo)
@@ -506,7 +506,7 @@ def _non_adjacent_sum(nums, index, memo):
 #                          0
 
 # Time Complexity = O( sqrt(n) ^ n) ; 
-# not 2^n as base is not 2, abse is sqrt(n)
+# not 2^n as base is not 2, base is sqrt(n)
 # Space Complexity = O(n)
 
 # -- Using memoization --
@@ -822,7 +822,7 @@ def _max_palin_subsequence(string, i, j, memo):
     )
 
   return memo[key]
-# O(n^2), O(n^2) 
+#  O(n^2), O(n^2)  (memo stores one entry per (i, j) pair → O(n^2))
 
 # -------------- Q-12: overlap subsequence --------------
 # The function should return the length of the longest overlapping subsequence.
@@ -1363,9 +1363,9 @@ def build_graph(num_courses, prereqs):
 # Time: O(2 ^ n); exponential for each item we split into 2 left and right tree
 # Space: O(n); storing items
 
-# -- using memoisation -- key = prev, index
-# Time: O(n * n); we will store previous and index of array items; so n * n
-# Space: O(n * n); space consumed by memo weight and index of array items; so n * n
+# -- using memoisation --  key = prev, index 
+# Time: O(n * n); we will store previous and index of array items; so n * n 
+# Space: O(n * n); space consumed by memo weight and index of array items; so n * n 
 
 
 # -- using brute force ------
@@ -1567,7 +1567,7 @@ def _knapsack(values, weights, weight_limit, i, memo):
 #       (3,0)(3,2)(3,0)(3,1)(3,1)(3,2)(3,0)(3,1)(3,1)(3,2)(3,0)(3,2)
 #
 # base case: pos == len(plants) -> 0 (all positions filled)
-# At each node take the cost on the edge + min (left subtree + right subtree).
+# At each node take the cost on the edge + min (left subtree , right subtree).
  
 # every row represents position of garden
 # every col represents plant type within a garden
@@ -1665,8 +1665,8 @@ def _positioning_plants(costs, pos, last_plant, memo):
 # Space complexity: O(k)      (recursion stack depth)
 
 # With Memoization (memo keyed by (k, r, c)):
-# Time complexity: O(k * m * n)   (k*m*n unique states)
-# Space complexity: O(k * m * n)  (one memo entry per state)
+# Time complexity: O(k * m * n)   (k*m*n unique states) 
+# Space complexity: O(k * m * n)  (one memo entry per state) 
 
 # -- using recursion --
 def breaking_boundaries(m, n, k, r, c):
@@ -1683,7 +1683,6 @@ def _breaking_boundaries(m, n, k, r, c):
     return 0
   
   count = 0
-  
   deltas = [(0, 1), (0, -1), (1, 0), (-1, 0)]
   for delta in deltas:
     d_row, d_col = delta
@@ -1746,13 +1745,12 @@ def _breaking_boundaries(m, n, k, r, c, memo):
 #   (kr - 2, kc + 1)   (kr - 2, kc - 1)
 #   (kr + 1, kc + 2)   (kr + 1, kc - 2)
 #   (kr - 1, kc + 2)   (kr - 1, kc - 2)
-#
+
 # base case 1: if kr or kc is out of bounds -> return 0 (invalid path)
 # base case 2: if m == 0 (no moves left):
 #                 return 1 if knight is on the target (kr == pr and kc == pc)
 #                 else return 0
 # At each node sum the counts of all 8 subtrees.
-
 
 # Using recursion
 # n = length of the board
@@ -1780,7 +1778,6 @@ def knightly_number(n, m, kr, kc, pr, pc):
       return 0
 
   count = 0
-
   deltas = [
     (2, 1), (2, -1), (-2, 1), (-2, -1),
     (1, 2), (1, -2), (-1, 2), (-1, -2),

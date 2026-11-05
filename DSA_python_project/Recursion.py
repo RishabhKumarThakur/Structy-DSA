@@ -285,7 +285,7 @@ def permutations(items):
 #                         /          \
 #                ([r,s,t], 2)     ([r,s,t], 3)  <-
 #                                  [[r,s,t]]
-#
+
 # The pair (perm, i) means: insert the new element at index i of perm.
 # We loop i from 0 to len(perm), so each existing permutation spawns
 # len(perm)+1 new permutations by placing the item in every slot.
@@ -304,9 +304,8 @@ def permutations(items):
 #
 # n = length of items
 # k = target size
-#
+
 #   C(n, k) = n! / ( k! * (n - k)! )  Binomial coefficient = "n choose k"
-#
 # Time / Space Complexity : O(n choose k)
 
 

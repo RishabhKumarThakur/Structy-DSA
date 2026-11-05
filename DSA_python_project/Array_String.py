@@ -192,7 +192,7 @@ def has_subarray_sum(numbers, target_sum):
     total += num
     prefix_sum.append(total)
 
-  for start in prefix_sum:    # if (start - target_sum) in seen set, return true or add in set
+  for start in prefix_sum:    # if (start - target_sum) in seen set, return true or add in set 
     complement = start - target_sum
     if complement in seen:
       return True
@@ -290,24 +290,6 @@ def subarray_sum_count(numbers, target_sum):
 # merge_sort(numbers)
 # # -> [ -30, -4, -1, 0, 7, 12, 20 ] 
 
-# --- Q-7: Merge 2 sorted array ---
-# take merged array
-# take 2 pointers. pointer1 for array 1, pointer2 for array 2
-# compare pointer1 and pointer2
-# if pointer1 < pointer2; add pointer1 element to merged; move pointer 1
-# else; add pointer2 element to merged; move pointer 2
-# return merged array
-
-# a = length of array 1
-# b = length of array 2
-# Time O(a + b), iterate over array1 and array2
-# Space O(a + b), save array1 + array2 in merge array
-# O(a + b), O(a + b)
-
-# here (a + b) = n
-# so, O(n), O(n)
-
-# ---- Q-6: Merge Sort ------
 # Idea (3 steps):
 # 1. DIVIDE  : split the array into two halves at the middle
 # 2. CONQUER : recursively merge_sort each half until length <= 1 (already sorted)
@@ -325,7 +307,6 @@ def subarray_sum_count(numbers, target_sum):
 # n     -> merging all elements at each level (Merge 2 sorted array )
 # Space Complexity: O(n); temporary arrays used while merging
 
-# ---- Q-6: Merge Sort ------
 def merge_sort(nums):
   if len(nums) <= 1:          # base case: 0 or 1 element is already sorted
     return nums
@@ -338,7 +319,24 @@ def merge_sort(nums):
 # O(n log n), O(n)
 
 
+
 # --- Q-7: Merge 2 sorted array ---
+# take merged array
+# take 2 pointers. pointer1 for array 1, pointer2 for array 2
+# compare pointer1 and pointer2
+# if pointer1 < pointer2; add pointer1 element to merged; move pointer 1
+# else; add pointer2 element to merged; move pointer 2
+# return merged array
+
+# a = length of array 1
+# b = length of array 2
+# Time O(a + b), iterate over array1 and array2
+# Space O(a + b), save array1 + array2 in merge array
+# O(a + b), O(a + b)
+
+# here (a + b) = n
+# so, O(n), O(n)
+
 def merge(left, right):
   result = []
   i = j = 0
@@ -395,26 +393,31 @@ def merge(left, right):
 # Space Complexity
 # O(n) = to store intervals in combine interval array
 
+# Think of just two cases:
+# Gap: add the current interval.
+# Overlap: extend the last interval to the larger ending value.
+
+# 1. not combined
+# True when the list is empty (combined = []).
+#  There is nothing to merge with, so add the first interval.
+
+# 2. start > combined[-1][1]
+# combined[-1] gets the last merged interval, such as (1, 4).
+# [1] gets its end value: 4.
+# So the comparison becomes start > 4:
+#  does the current interval begin after the last one ends?
 
 def combine_intervals(intervals):
-  sorted_intervals = sorted(intervals, key = lambda interval:interval[0] )
-  # print(sorted_intervals) -> [(1, 4), (3, 7), (8, 13), (12, 15)] 
+  combined = []
 
-  combined = [sorted_intervals[0] ] # initialize with first pair from sorted_intervals
-
-  for current_interval in sorted_intervals[1:]:
-    last_start, last_end = combined[-1] # Take first and last interval pair
-    current_start, current_end = current_interval 
-    # last interval combined[-1] (1, 4) and current_interval (3, 7)
-
-    if last_end >= current_start: 
-      if last_end < current_end: # overlaps, then merge interval
-        combined[-1] = (last_start, current_end)
+  for start, end in sorted(intervals):
+    if not combined or start > combined[-1][1]: # list is empty, add first interval (or) no overlap with last interval's end
+      combined.append((start, end))
     else:
-      combined.append(current_interval) # does not overlaps, add into combine_intervals array
-      
+      last_start, last_end = combined[-1]
+      combined[-1] = (last_start, max(last_end, end))
+
   return combined
-  
 # O(n * log(n)), O(n)
 
 
@@ -712,24 +715,24 @@ def rotate_image(matrix):
 # ------------- Q-14: Two Sum -----------------
 # [2, 11, 7, 15], Target 9 -> [0,2]
 
-# Brute Force - 2 for loops
+# Using 2-pointers approach on a sorted array
 # Time O(n^2), Space O(1)
 
-# Optimised - Hash Map
-# Store element : index in hash map
-# if target - element in hashmap,
-# return [index of element, hash_map[target - element]]
-# Time O(n), Space O(n)
+def two_sum(numbers, target):
+    left = 0
+    right = len(numbers) - 1
 
-def Two_sum(elements, target):
-  hash_map = {}
+    while left < right:
+        current_sum = numbers[left] + numbers[right]
 
-  for index, element in enumerate(elements):
-    if target - element in hash_map: # if target - element is in hash map, we found the pair
-      return [index, hash_map[target - element]]
+        if current_sum == target:
+            return [left, right]          
+        elif current_sum < target:
+            left += 1
+        else:
+            right -= 1
 
-    hash_map[element] = index # store element : index in hash map
+    return [-1, -1]
 
-  return
-# Time O(n) for iterating through list
-# Space O(n) for storing elements in hashmap
+# O(n), O(1)
+# two_sum([2, 11, 7, 15], 9) -> [0, 2]

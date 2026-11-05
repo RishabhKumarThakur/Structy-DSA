@@ -35,7 +35,7 @@ def is_palindrome(s):
 # we will increase j until we found alphanumeric value
 # save result = int(s[i:j]) * s[j] and increment j, reset i to jth position
 # keep doing until the end
-# retuen result
+# return result
 
 def uncompress(s):
   numbers = '1234567890'
@@ -222,7 +222,7 @@ def is_subsequence(string_1, string_2):
 # use 2 pointer i and j; i = start and j = i + 1
 # loop until end of string
 # until $ first found in string s, add s[i] to output; keep incrementing i and j; i = i + 1; j = i +1
-# after first # found, keep incrementing j = j + 1 until found another $
+# after first $ found, keep incrementing j = j + 1 until found another $
 # now we have word between 2$, represented by key = s[ i: j+1 ]; j+1 as end is exclusive
 # add tokens[key] in output; increment i = j + 1 and j = i + 1 as new start for search
 # return the output joined by ''
@@ -328,7 +328,6 @@ def token_transform(s, tokens):
 # KEY IDEA: water sitting on ONE bar = min(tallest on left, tallest on right) - own height
 # so every bar needs to know the tallest bar on BOTH sides
 
-# --- Approach - 1: Two pointers ---
 # walk in from both ends instead of precomputing both maxes
 # the SHORTER side is the one that limits the water level,
 # so we can safely settle that side and move it inward,
@@ -351,11 +350,11 @@ def trapping_rain_water(heights):
   water = 0
 
   while left < right:
-    if left_max < right_max:    # left side is shorter -> left_max limits the water
+    if left_max < right_max:    # left side is shorter -> left_max limits the water 
       left += 1
       left_max = max(left_max, heights[left])
-      water += left_max - heights[left]     # fill this bar up to left_max
-    else:                       # right side is shorter -> right_max limits the water
+      water += left_max - heights[left]     # fill this bar up to left_max 
+    else:                       # right side is shorter -> right_max limits the water 
       right -= 1
       right_max = max(right_max, heights[right])
       water += right_max - heights[right]
@@ -363,3 +362,5 @@ def trapping_rain_water(heights):
   return water
 
 # O(n), O(1)
+
+

@@ -96,7 +96,7 @@ ranges begin at Q-8 and Q-9 respectively.
 * [ ] **Q-5.** Right most index where target can be found - `find_rightmost_index`
 * [ ] **Q-6.** Count in sorted array - `count_in_sorted_array`
 * [ ] **Q-7.** min in rotated sorted array - `min_in_rotated_sorted_array`
-* [ ] **Q-8.** find in rotated sorted array - `find_in_rotated_sorted_array`, `binary_search`, `min_in_rotated_sorted_array`
+* [IMPORTANT] **Q-8.** find in rotated sorted array - `find_in_rotated_sorted_array`, `binary_search`, `min_in_rotated_sorted_array`
 * [ ] **Q-9.** Find peak - `find_peak`
 * [ ] **Q-10.** Search sorted grid - `search_sorted_grid`, `search_for_row`, `search_target_within_row`
 

@@ -34,17 +34,11 @@ b.left = d
 b.right = e
 c.right = f
 
-#   a
-#  / \  
-#  b   c
-# / \  \
-# d  e  f
-
-# class Node:
-#   def __init__(self, val):
-#     self.val = val
-#     self.left = None
-#     self.right = None
+#    a
+#   /  \  
+#   b   c
+#  / \   \
+# d  e    f
 
 # -------------- Q-2: Depth First Search ------------
 #   a
@@ -72,7 +66,7 @@ def depth_first_values(root):
     current = stack.pop()
     values.append(current.val)
 
-    if current.right is not None:
+    if current.right is not None: # PUSH RIGHT FIRST THEN LEFT
       stack.append(current.right)
 
     if current.left is not None:
@@ -127,7 +121,7 @@ def breadth_first_values(root):
       queue.append(current.right)
 
   return values #-> ['a', 'b', 'c', 'd', 'e', 'f']
-# Time O(n), Space O(n)   
+# Time O(n), Space O(n) 
 
 
 # Queue Append O(1), but Queue Pop is O(n)
@@ -199,7 +193,7 @@ def tree_includes(root, target):
 # Time O(n), Space O(n)      
 
 # - Using recursion -
-# DFS , there is no recursion in queue based BFS
+# DFS, there is no recursion in queue based BFS
 def tree_includes(root, target):
   if root is None:
     return False
@@ -300,7 +294,6 @@ def max_path_sum(root):
 # if left path is not None, result array with value add in left path
 # if right path is not None, result array with value add in right path
 # this will give result array in reverse order node -> head
-
 
 # in calling function
 # if result is None, return None
@@ -457,11 +450,12 @@ def bottom_right_value(root):
 # main function
 # returns all paths reversed, as we want new node to be at start of list
 def all_tree_paths(root):
-  final_array = _all_tree_paths(root)
-  for path in final_array:
+  final_array = _all_tree_paths(root) 
+  for path in final_array: # reverse each path to get from root -> leaf
     path.reverse()
   return final_array
 
+# returns final array, all paths from leaf -> root
 def _all_tree_paths(root):
   final_array = []
   
@@ -856,7 +850,7 @@ def get_path(root, target_val):
 # return root of Tree
 
 # Time O(n); DFS on tree
-# Space O(n); stack space to perform DFS recusion
+# Space O(n); stack space to perform DFS recursion
 
 
 def flip_tree(root):
@@ -1157,8 +1151,8 @@ def build_tree_in_post(in_order, post_order):
 
   # find that element in inorder, left to element will go leftsubtree, right in rightsubtree
   mid = in_order.index(val)
-  left_in_order = in_order[:mid] #0 -> mid-1 as mid is covered above
-  right_in_order = in_order[mid + 1:] #mid+1 -> n as mid is covered above
+  left_in_order = in_order[: mid] #0 -> mid-1 as mid is covered above
+  right_in_order = in_order[mid+1 :] #mid+1 -> n as mid is covered above
 
   left_size = len(left_in_order)
   left_post_order = post_order[: left_size] # left postorder -> 0 till left_size from post_order
@@ -1213,8 +1207,8 @@ def build_tree_in_pre(in_order, pre_order):
 
   # find that element in inorder, left to element will go leftsubtree, right in rightsubtree
   mid = in_order.index(val)
-  left_in_order = in_order[:mid] #0 -> mid-1 as mid is covered above
-  right_in_order = in_order[mid + 1:] #mid+1 -> n as mid is covered above
+  left_in_order = in_order[: mid] #0 -> mid-1 as mid is covered above
+  right_in_order = in_order[mid+1 :] #mid+1 -> n as mid is covered above
 
   left_size = len(left_in_order)
   left_pre_order = pre_order[1 : 1 + left_size] # 1 -> 1 + leftsize; as first element in preorder is rootfrom pre_order

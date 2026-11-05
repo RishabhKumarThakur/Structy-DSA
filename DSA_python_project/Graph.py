@@ -1305,10 +1305,18 @@ def make_graph(n, roads):
 
 
 # -------- Q-19: topological order -----------
-# Write a function, topological_order, that takes in a dictionary representing the adjacency list for a directed-acyclic graph. The function should return a list containing the topological-order of the graph.
+# Write a function, topological_order, that takes in a dictionary representing the adjacency list for a directed-acyclic graph. 
+# The function should return a list containing the topological-order of the graph.
 
 # The topological ordering of a graph is a sequence where "parent nodes" appear before their "children" within the sequence.
 
+#   c ---> a
+#   |       |
+#   |       v
+#   +-----> f ---> b ---> d ---> e
+#           |
+#           +------------------> e
+#
 # topological_order({
 #   "a": ["f"],
 #   "b": ["d"],
@@ -1319,7 +1327,7 @@ def make_graph(n, roads):
 # }) # -> ['c', 'a', 'f', 'b', 'd', 'e']
 
 # topological_order({
-#   "h": ["l", "m"],
+#   "h": ["l", "m"],q
 #   "i": ["k"],
 #   "j": ["k", "i"],
 #   "k": ["h", "m"],
@@ -1327,7 +1335,7 @@ def make_graph(n, roads):
 #   "m": [],
 # }) # -> ['j', 'i', 'k', 'h', 'l', 'm']
 
-# Take 4 things: number_of_parents, ready, order, visited
+# Take 4 things: number_of_parents, ready, order
 # number_of_parents dictionary = generate dictionary of node : number of parents it have
 # ready list : 
       # start with node with 0 parent
@@ -1336,8 +1344,6 @@ def make_graph(n, roads):
       # add node in order list
       # while decreasing parent count if parent count becomes zero, add that into ready list
 # order list : takes node from ready list
-# visited set: if the node is in order list, mark it as visited
-
 
 # n = number of nodes on graph
 # Time: O(n^2); traversing through the graph
@@ -1375,11 +1381,15 @@ def topological_order(graph):
 
 
 # --------- Q-20: safe cracking -------------
-# Oh-no! You forgot the number combination that unlocks your safe. Luckily, you knew that you'd be forgetful so you previously wrote down a bunch of hints that can be used to determine the correct combination. Each hint is a pair of numbers 'x, y' that indicates you must enter digit 'x' before 'y' (but not necessarily immediately before y).
+# Oh-no! You forgot the number combination that unlocks your safe. 
+# Luckily, you knew that you'd be forgetful so you previously wrote down a bunch of hints that can be used to determine the correct combination. 
+# Each hint is a pair of numbers 'x, y' that indicates you must enter digit 'x' before 'y' (but not necessarily immediately before y).
 
-# The keypad on the safe has digits 0-9. You can assume that the hints will generate exactly one working combination and that a digit can occur zero or one time in the answer.
+# The keypad on the safe has digits 0-9. 
+# You can assume that the hints will generate exactly one working combination and that a digit can occur zero or one time in the answer.
 
-# Write a function, safe_cracking, that takes in a list of hints as an argument and determines the combination that will unlock the safe. The function should return a string representing the combination.
+# Write a function, safe_cracking, that takes in a list of hints as an argument and determines the combination that will unlock the safe. 
+# The function should return a string representing the combination.
 
 # safe_cracking([
 #   (7, 1),
@@ -1541,6 +1551,7 @@ def min_path(graph, src, dst, visited):
 
   if src in visited: # if already visited avoid taking that path, inf will never win in min path
     return float('inf')
+  
   visited.add(src)  # if not visited add in set
 
   min_weight = float('inf')
@@ -2165,4 +2176,3 @@ def virus_spread(grid):
 # O(r * c) doing BFS using queue
 # Time: O(rc + rc) = O(rc)
 # Space: O(rc) using queue and visited set to store every positions
-

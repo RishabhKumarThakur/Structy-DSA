@@ -243,12 +243,12 @@ def min_in_rotated_sorted_array(nums):
     else:
       low = mid + 1 # search right exclusive of mid
 
-  return nums[low] # stopped when low == high,
+  return nums[low] # or nums[high], stopped when low == high,
                    # can return nums[low] or nums[high]
 
 # Time O(log(n)), Space O(1)
 
-# ------ IMP Q-8: find in rotated sorted array -------
+# ------ (IMPORTANT) Q-8: find in rotated sorted array -------
 # find_in_rotated_sorted_array([5,6,7,9,2,3,4], 7) # -> 2
 # the original array was [2,3,4,5,6,7,9] and was rotated 4 times
 

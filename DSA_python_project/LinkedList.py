@@ -3,7 +3,6 @@
 
 # ==================== LINKEDLIST - 1  ====================
 
-
 # Array - list of continious memory locations to store values of same type
 # If we want to insert value in middle, we have to move next elements and causing O(n) time complexity
 
@@ -14,11 +13,8 @@
 # Start with Head of the linked list
 # take current pointing to head and keeping going next until end of list is reached (current is None) 
 
-from curses.ascii import SO
-
-
 class Node:
-  def __init__(self,val):
+  def __init__(self, val):
     self.val = val
     self.next = None
 
@@ -435,7 +431,7 @@ def longest_streak(head):
       current_streak += 1
     else:
       current_streak = 1
-      prev_value =  current.val
+      prev_value = current.val
       
     if current_streak > longest_streak:
       longest_streak = current_streak
@@ -792,7 +788,7 @@ class Node:
 
 # Take dummy node and tail pointing dummy node
 # iterate through original undupe_sorted_linked_list
-# if dummy node value != tail value , add in dummy node and increment tail
+# if current node value != tail value , add in dummy node and increment tail
 # else iterate next on undupe_sorted_linked_list
 # finally we will have dummy node pointing unique linked list
 # finally return node after dummy 
@@ -801,7 +797,11 @@ class Node:
 #                                ^
 #                             current
 
-#  dummy -> 4 -> 6 -> 7                 (tail builds the unique list)
+#  dummy                            (Take dummy node and Tail pointing dummy node)
+#    ^
+#  tail
+
+#  dummy -> 4 -> 6 -> 7             (Insert at tail and increment tail; builds the unique list)
 #                    ^
 #                  tail
 
@@ -816,7 +816,7 @@ def undupe_sorted_linked_list(head):
   tail = dummy        # Tail pointing dummy node
   
   while current:
-    # if dummy node value != tail value , add in dummy node and increment tail
+    # if current node value != tail value , add in dummy node and increment tail
     if current.val != tail.val:
       node = Node(current.val)
       tail.next = node
@@ -919,6 +919,37 @@ class Node:
     self.next = None
     
 
+# Initially (Take head,tail to none)
+# HEAD -> NONE
+# TAIL -> NONE
+# SIZE -> 0
+
+# Enqueue 
+#  (adding first element)
+#  HEAD -> Node(val)
+#  TAIL -> HEAD
+#  SIZE -> SIZE + 1
+
+# Enqueue 
+#  (adding second and other subsequent elements)
+#  TAIL.next -> Node(val)
+#  TAIL -> TAIL.next
+#  SIZE -> SIZE + 1
+
+# Dequeue 
+
+#  (0 element; nothing to dequeue)
+#   return NONE
+
+#  (removing first element; reset head,tail to none)
+#  HEAD -> NONE
+#  TAIL -> NONE
+#  SIZE -> SIZE - 1
+
+#  (Removing second and other subsequent elements)
+#  HEAD -> HEAD.next
+#  SIZE -> SIZE - 1
+
 class Queue:
   # queue
   def __init__(self): 
@@ -926,7 +957,6 @@ class Queue:
     self.tail = None # Initially we take head,tail and point to NULL
     self.size = 0
 
-  
   # enqueue
   # when first enqueue point head,tail to 1st element
   # when more enqueue, create node, tail points node, increment tail
@@ -1093,13 +1123,15 @@ def add_lists(head_1, head_2):
 # LRU = Least Recently Used. A cache with a fixed capacity.
 # When it is full and something new arrives, throw away whatever was used longest ago.
 
-# cache = LRUCache(2)      # capacity 2
-# cache.put(1, 1)          # {1=1}
-# cache.put(2, 2)          # {1=1, 2=2}
-# cache.get(1)             # -> 1, and 1 is now the most recently used {2=2, 1=1}
-# cache.put(3, 3)          # full -> evict key 2, it was least recently used, and add 3, {1=1, 3=3}
-# cache.get(2)             # -> -1, it was evicted
-# cache.get(3)             # -> 3
+# | Operation | Return value | Key order: LRU -> MRU |
+# |-----------|--------------|----------------------|
+# | put(1, 1) | None         | [1]                  |
+# | put(2, 2) | None         | [1, 2]               |
+# | get(1)    | 1            | [2, 1]               |
+# | put(3, 3) | None         | [1, 3] - evicts key 2 |
+# | get(2)    | -1           | [1, 3]               |
+# | get(3)    | 3            | [1, 3]               |
+
 
 # so, INSERT AT TAIL AND REMOVE FROM HEAD
 
@@ -1120,6 +1152,7 @@ def add_lists(head_1, head_2):
 
 # Time Complexity O(1) for get and for put; hashmap lookup plus pointer surgery
 # Space Complexity O(capacity); one node per cached key
+
 
 class DoubleNode:
   def __init__(self, key, val):
@@ -1171,6 +1204,7 @@ class LRUCache:
       lru = self.head.next
       self._remove_from_head(lru)
       del self.nodes[lru.key]           # this is exactly why the node stores its key
+
 
 # O(1) per operation, O(capacity)
 
