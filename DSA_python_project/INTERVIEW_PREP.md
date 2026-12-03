@@ -1,37 +1,37 @@
 ---
 title: DSA Topic Index
 description: File-aligned index of every topic and question in the Structy DSA project.
-ms.date: 2026-10-01
+ms.date: 2026-11-13
 ms.topic: reference
 ---
 
 ## Summary
 
-**15 topic files. 198 unique questions. 203 question sections.**
+**15 topic files. 199 unique questions. 204 question sections.**
 
 Question count by topic file, matching the folder structure:
 
 | Topic file              | Questions | Running total |
 |-------------------------|-----------|---------------|
-| `Array_String.py`       | 14        | 14            |
-| `BinarySearch.py`       | 10        | 24            |
-| `BinaryTree.py`         | 28        | 52            |
-| `BitManipulation.py`    | 2         | 54            |
-| `DynamicProgramming.py` | 23        | 77            |
-| `Graph.py`              | 28        | 105           |
-| `Hashing.py`            | 10        | 115           |
-| `Heap.py`               | 7         | 122           |
-| `Introduction.py`       | 11        | 133           |
-| `LinkedList.py`         | 20        | 153           |
-| `Recursion.py`          | 15        | 168           |
-| `SlidingWindow.py`      | 13        | 181           |
-| `Stack.py`              | 7         | 188           |
-| `Trie.py`               | 2         | 190           |
-| `TwoPointer.py`         | 8         | **198**       |
+| `Array_String.py`       | 15        | 15            |
+| `BinarySearch.py`       | 10        | 25            |
+| `BinaryTree.py`         | 28        | 53            |
+| `BitManipulation.py`    | 2         | 55            |
+| `DynamicProgramming.py` | 23        | 78            |
+| `Graph.py`              | 28        | 106           |
+| `Hashing.py`            | 10        | 116           |
+| `Heap.py`               | 7         | 123           |
+| `Introduction.py`       | 11        | 134           |
+| `LinkedList.py`         | 20        | 154           |
+| `Recursion.py`          | 15        | 169           |
+| `SlidingWindow.py`      | 13        | 182           |
+| `Stack.py`              | 7         | 189           |
+| `Trie.py`               | 2         | 191           |
+| `TwoPointer.py`         | 8         | **199**       |
 
 As one line:
 
-`14 + 10 + 28 + 2 + 23 + 28 + 10 + 7 + 11 + 20 + 15 + 13 + 7 + 2 + 8 = 198`
+`15 + 10 + 28 + 2 + 23 + 28 + 10 + 7 + 11 + 20 + 15 + 13 + 7 + 2 + 8 = 199`
 
 `BinaryTree.py`, `Graph.py`, and `DynamicProgramming.py` hold 79 questions
 between them, about 40 percent of the project. `Trie.py` and
@@ -39,7 +39,7 @@ between them, about 40 percent of the project. `Trie.py` and
 
 ## Topics
 
-**198 unique questions across 15 Python topic files.** The source contains 362
+**199 unique questions across 15 Python topic files.** The source contains 363
 top-level `def` and `class` definitions because several questions include multiple
 implementations or helper types.
 
@@ -49,7 +49,7 @@ ranges begin at Q-8 and Q-9 respectively.
 
 | #  | Topic                      | File                    | Questions | Source range |
 |----|----------------------------|-------------------------|-----------|--------------|
-| 1  | Arrays and Strings         | `Array_String.py`        | 14        | Q-1 to Q-14  |
+| 1  | Arrays and Strings         | `Array_String.py`        | 15        | Q-1 to Q-15  |
 | 2  | Binary Search              | `BinarySearch.py`        | 10        | Q-1 to Q-10  |
 | 3  | Binary Tree                | `BinaryTree.py`          | 28        | Q-1 to Q-28  |
 | 4  | Bit Manipulation           | `BitManipulation.py`     | 2         | Q-1 to Q-2   |
@@ -64,11 +64,11 @@ ranges begin at Q-8 and Q-9 respectively.
 | 13 | Stack                      | `Stack.py`               | 7         | Q-1 to Q-7   |
 | 14 | Trie                       | `Trie.py`                | 2         | Q-1 to Q-2   |
 | 15 | Two Pointers               | `TwoPointer.py`          | 8         | Q-1 to Q-8   |
-|    | **Total**                  | **15 files**            | **198**   |              |
+|    | **Total**                  | **15 files**            | **199**   |              |
 
 ## Topic 1 - Arrays and Strings
 
-`Array_String.py` - 14 questions (Q-1 to Q-14)
+`Array_String.py` - 15 questions (Q-1 to Q-15)
 
 * [ ] **Q-1.** prefix product - `prefix_product`
 * [ ] **Q-2.** Array, Set, Hashmap (Counter)
@@ -84,6 +84,7 @@ ranges begin at Q-8 and Q-9 respectively.
 * [ ] **Q-12.** Spiral matrix - `spiral_order`
 * [ ] **Q-13.** Rotate image - `rotate_image`
 * [ ] **Q-14.** Two Sum - `Two_sum`
+* [ ] **Q-15.** Password Strength Checker - `classify_password`
 
 ## Topic 2 - Binary Search
 

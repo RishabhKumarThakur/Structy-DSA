@@ -452,7 +452,7 @@ def _non_adjacent_sum(nums, index):
   if index >= len(nums):
     return 0
 
-  include = nums[index] + _non_adjacent_sum(nums, index + 2) 
+  include = nums[index] + _non_adjacent_sum(nums, index + 2)
   exclude = _non_adjacent_sum(nums, index + 1)
 
   return max(include, exclude)

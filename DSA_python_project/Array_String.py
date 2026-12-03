@@ -1,5 +1,5 @@
 # ==================== CHAPTER 2 - ARRAYS AND STRINGS ====================
-# Array_String.py - 14 questions
+# Array_String.py - 15 questions
 
 # ==========  PREFIX SUM PATTERN =============
 # Here we calculate the sum of prefix to the given array element
@@ -736,3 +736,30 @@ def two_sum(numbers, target):
 
 # O(n), O(1)
 # two_sum([2, 11, 7, 15], 9) -> [0, 2]
+
+
+# ------------- Q-15: Password Strength Checker -----------------
+# Strong: English lowercase + uppercase + special + digit, length >= 8.
+# Moderate: English lowercase + uppercase + special, length >= 6.
+# Allowed special characters: !@#$%^&*()-+
+# Time O(n), Space O(1)
+
+def classify_password(password: str) -> str:
+    """Return Strong, Moderate, or Weak using the stated rules."""
+    has_lower = any("a" <= ch <= "z" for ch in password)
+    has_upper = any("A" <= ch <= "Z" for ch in password)
+    has_special = any(ch in "!@#$%^&*()-+" for ch in password)
+    has_digit = any("0" <= ch <= "9" for ch in password)
+
+    has_basic = has_lower and has_upper and has_special
+
+    if has_basic and has_digit and len(password) >= 8:
+        return "Strong"
+    if has_basic and len(password) >= 6:
+        return "Moderate"
+    return "Weak"
+
+# O(n), O(1)
+# classify_password("Aa1!bcde") -> "Strong"
+# classify_password("Aa!bcd") -> "Moderate"
+# classify_password("Aa123456") -> "Weak"
